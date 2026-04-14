@@ -1,0 +1,41 @@
+{
+  "properties": {
+    "activities": [
+      {
+        "typeProperties": {
+          "workspaceId": "5bcc9d46-5980-49ff-bd39-cfbcff1a5795",
+          "notebookId": "b1183827-8dee-4587-bc43-2e198f6f4738"
+        },
+        "name": "Ingest Bronze Data",
+        "policy": {
+          "retry": 1,
+          "retryIntervalInSeconds": 60,
+          "timeout": "0.12:00:00"
+        },
+        "dependsOn": [],
+        "type": "TridentNotebook"
+      },
+      {
+        "typeProperties": {
+          "workspaceId": "5bcc9d46-5980-49ff-bd39-cfbcff1a5795",
+          "notebookId": "b0d4e2b9-dc18-4f05-8701-e84550ece1fb"
+        },
+        "name": "Transform to Gold",
+        "policy": {
+          "retry": 1,
+          "retryIntervalInSeconds": 60,
+          "timeout": "0.12:00:00"
+        },
+        "dependsOn": [
+          {
+            "activity": "Ingest Bronze Data",
+            "dependencyConditions": [
+              "Succeeded"
+            ]
+          }
+        ],
+        "type": "TridentNotebook"
+      }
+    ]
+  }
+}

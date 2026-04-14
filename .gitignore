@@ -1,0 +1,14 @@
+__pycache__/
+*.py[cod]
+*$py.class
+.ipynb_checkpoints/
+.vscode/
+.DS_Store
+Thumbs.db
+desktop.ini
+.pbi/
+.platform
+.env
+*.log
+*.csv
+!data/generate_sample_data.py
